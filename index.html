@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Metodologías de desarrollo de software</title>
+ <style>
+
+
+body{
+    background: linear-gradient(135deg, #ece4ff, #edf7ff, #fef6ff);
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 40px;
+    color: 2d2d72;
+}
+
+
+body::before{
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(2px);
+    z-index: -1;
+}
+
+
+h1{
+    text-align: center;
+    background: linear-gradient(to right, #7c4dff, #42a5f5);
+    color: white;
+    padding: 30px;
+    border-radius: 28px;
+    font-size: 42px;
+    letter-spacing: 1px;
+    box-shadow: 0px 12px 30px rgba(0,0,0,0.18);
+    border: 2px solid rgba(255,255,255,0.35);
+    margin-bottom: 40px;
+    transition: 0.3s;
+}
+
+h1:hover{
+    transform: translateY(-3px);
+}
+
+
+h2{
+    color: #230d56;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-size: 30px;
+    background: rgba(255,255,255,0.5);
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+
+
+big{
+    display: inline-block;
+    margin-top: 35px;
+    padding: 14px 28px;
+    border-radius: 18px;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0px 8px 18px rgba(0,0,0,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(6px);
+}
+
+big:hover{
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0px 12px 22px rgba(0,0,0,0.18);
+}
+
+
+
+big:nth-of-type(1){
+    background: linear-gradient(to right, #b8bbc8, #588eba);
+}
+
+big:nth-of-type(2){
+    background: linear-gradient(to right, #7b8f7c, #81c784);
+}
+
+big:nth-of-type(3){
+    background: linear-gradient(to right, #b57527, #ffcc80);
+}
+
+big:nth-of-type(4){
+    background: linear-gradient(to right, #dc6e93, #f48fb1);
+}
+
+big:nth-of-type(5){
+    background: linear-gradient(to right, #704ab0, #b4a3d7);
+}
+
+
+p{
+    background: rgba(146, 174, 127, 0.601);
+    backdrop-filter: blur(12px);
+    padding: 18px 24px;
+    border-radius: 20px;
+    margin-top: 14px;
+    line-height: 1.9;
+    color: #02021c;
+    border-left: 7px solid #6ac4be;
+    box-shadow: 0px 6px 16px rgba(8, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+p:hover{
+    transform: translateY(-2px);
+    box-shadow: 0px 10px 22px rgba(0,0,0,0.12);
+}
+
+b{
+    color: #332f75;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+
+
+div{
+    border-radius: 28px;
+    box-shadow: 0px 10px 28px rgba(0,0,0,0.12);
+    overflow: hidden;
+}
+
+table{
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 25px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    box-shadow: 0px 10px 22px rgba(0,0,0,0.10);
+}
+
+
+th{
+    background: linear-gradient(to right, #7e57c2, #5e35b1);
+    color: white;
+    font-size: 18px;
+    padding: 20px;
+    letter-spacing: 1px;
+    border: none;
+}
+
+
+td{
+    padding: 18px;
+    text-align: center;
+    border: 1px solid rgba(230,230,230,0.7);
+    background: rgba(255,255,255,0.85);
+    color: #444;
+    transition: all 0.25s ease;
+}
+
+td:hover{
+    background: #f3e5f5;
+    transform: scale(1.02);
+}
+
+
+tr:nth-child(even){
+    background: rgba(255,255,255,0.5);
+}
+
+td[style*="#ba68c8"],
+td[style*="#64b5f6"],
+td[style*="#81c784"],
+td[style*="#ffb74d"],
+td[style*="#ef9a9a"]{
+
+    border-radius: 14px;
+    box-shadow: inset 0px 0px 10px rgba(255,255,255,0.4),
+                0px 4px 10px rgba(0,0,0,0.10);
+
+}
+
+
+h2:last-of-type{
+    background: linear-gradient(to right, rgba(122, 92, 178, 0.8), rgba(195, 175, 227, 0.8));
+    padding: 26px;
+    border-radius: 24px;
+    text-align: center;
+    color: #441d9f;
+    margin-top: 60px;
+    font-size: 34px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.10);
+    border: 2px solid rgba(255,255,255,0.35);
+    backdrop-filter: blur(10px);
+}
+
+
+::-webkit-scrollbar{
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background: linear-gradient(#7e57c2, #42a5f5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track{
+    background: #ece4ff;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1> Metodologías de desarrollo de software </h1>
+<big><b> Modelo Cascada </b></big>
+<p> El modelo en cascada, tambien conocido como "Waterfall model", es uno de los metodo
+    mas tradicionales del desarrollo de software. Se basa en un proceso secuencial donde cada fase
+    debe completarse antes de iniciar la siguiente.</p>
+
+    <b> - Historia </b>
+     <p>Fue presentado por Winston W. Royce en 1970. Aunque inicialmente se mostro como un modelo con 
+     riesgos si no se controlaba adecuadamente, se popularizo rapidamente gracias a su organizacion y facilidad
+     de gestion</p>
+
+      <b> - Caracteristicas </b>
+      <p>Proceso secuencial y ordenado</p>
+      <p> Documentacion rigurosa en cada fase</p>
+      <p> Requisitos definidos desde el inicio</p>
+      <p> Control claro de tiempos y presupuesto</p>
+
+      <b> - Ventajas </b>
+      <p> Facil de entender y admministrar</p>
+      <p> Ideal para proyectos pequeños</p>
+      <p> Las etapas estan bien organizadas</p>
+
+      <b> - Desventajas </b>
+      <p> Poca flexibilidad para cambios</p>
+      <p> Los errores pueden detectarse tarde</p>
+      <p> El cliente recibe resultados hasta el final</p>
+
+      <b> - Fases </b>
+      <p> 1. Requisitos </p>
+      <p> 2. Diseño </p>
+      <p> 3. Implementación </p>
+      <p> 4. Pruebas </p>
+      <p> 5. Mantenimiento </p>
+    
+<big><b>Modelo Incremental</b></big>
+<p>El modelo incremental es un enfoque de desarrollo de softeware que divide el sistema en pequeñas partes llamada incrementos.
+    Cada incremento agrega nuevas funcionalidades hasta completar el producto final.</p>
+
+    <b> - Caracteristicas </b>
+    <p> Desarrollo por modulos </p>
+    <p> Flexible y adaptable</p> 
+    <p> Retroalimentacion constante con el cliente</p> 
+    <p> Reduccion de riesgos </p> 
+    <p> Pruebas continuas en cada fase</p> 
+
+     <b> - Ventajas </b>
+     <p> Entrega rapida de software funcional</p>
+     <p> Mejor satisfaccion del cliente </p>
+     <p> Facil manejo de cambios </p>
+     <p> Mejor control de costos</p>
+
+     <b> - Desventajas </b>
+     <p> Requiere buena planificacion</p>
+     <p> Puede aumentar el costo de pruebas</p>
+     <p> Problemas si los requisitos no estan claros </p>
+
+      <b> - Fases </b>
+      <p> 1. Analisis de requisitos </p>
+      <p> 2. Diseño y desarrollo </p>
+      <p> 3. Pruebas </p>
+      <p> 4. Implementacion</p>
+
+       <b> - Casos de uso </b>
+       <p> Se utiliza en sistemas empresariales, aplicaciones web y moviles, y proyectos
+        grandes que requieren entregas graduales.
+       </p>
+
+       <big><b> Modelo Espiral </b></big>
+       <p> El modelo espiral es un modelo, que combina el diseño y la creacion
+        de prototipos con el objetivo de reducir riesgos. El desarrollo se realiza
+        en ciclos llamados "Espirales"</p>
+
+        <b> - Caracteristicas </b>
+       <p> Se desarrolla por ciclos </p>
+       <p> Identidicacion y reduccion de riesgos </p>
+       <p> Permite cambios durante el proyecto </p>
+       <p> Uso de prototipos </p>
+       <p> Retroalimentacion constante</p>
+
+       <b> - Ventajas</b>
+       <p>  Mayor control de riesgos </p>
+       <P> Flexible ante cambios </P>
+       <p> Mejora la calidad del software </p>
+
+       <b> - Desventajas</b>
+       <p> Puede ser costoso </p>
+       <p> Requiere experiencia </p>
+       <p> No es recomendable para proyectos pequeños </p>
+
+       <b> - Fases </b>
+       <p> 1. Planificacion </p>
+       <p> 2. Analisis de riesgos </p>
+       <p> 3. Desarrolo y pruebas </p>
+       <p> 4. Evaluacion del cliente </p>
+
+       <big><b> Modelos Agiles </b></big>
+         <p> Son enfoques de desarrollo de software que permiten trabajar de manera rapida, flexible y colaborativa. Se enfoca,
+            en entregar software funcional en pequeñas partes y mejorar continuamente constante con el cliente.</p>
+
+        <b> - Caracteristicas </b>
+       <p> Trabajo en equipo constantes</p>
+       <p> Entregas rapidas y continuas </p>
+       <p> Adaptacion a cambios </p>
+       <p> Comunicacion con el cliente </p>
+       <p> Mejora continua con el proyecto </p>
+
+        <b> - Ventajas</b>
+       <p> Mayor flexibilidad </p>
+       <p> Entrega rapida de resultados </p>
+       <p> Mejor calidad del software </p>
+       <p> Mayor calidad del software </p>
+
+        <b> - Desventajas</b>
+       <p> Requiere participacion constante del cliente </p>
+       <p> Puede ser dificil en equipos grandes</p>
+       <p> Necesita buena organizacion </p>
+
+    
+        <big><b> Extreme programming </b></big>
+        <p>Extreme programming (XP) es una metodologia agil, enfocada en mejorar la calidad del software y la rapidez
+        del desarrollo. Se basa en la comunicacion, simplicidad, retroalimentacion y trabajo en equipo.</p>
+        
+        <b> - Caracteristicas </b>
+       <p> Se puede programar en parejas</p>
+       <p> Pruebas constantes</p>
+       <p> Entregas frecuentes </p>
+       <p> Diseño simple </p>
+       <p> Retroalimentacion continua</p>
+
+        <b> - Ventajas</b>
+       <p> Menos errores en el software</p>
+       <p> Mayor calidad del proyecto </p>
+       <p> Adaptacion rapida a cambios </p>
+      
+
+        <b> - Desventajas</b>
+       <p> Requiere mucha comunicacion. </p>
+       <p> Puede tomar mas tiempo en pruebas </p>
+       <p> No funciona bien con equipos desorganizados </p>
+
+
+<h2> Proyecto con la Metodologia Extreme Programming (XP) </h2>
+<big><b> Motivo de eleccion </b></big>
+<p> Elijo la metodologia Extreme Programming (XP), debido a que me permite trabajar de una manera mucho mas flexible,
+    y organizada durante el porceso del desarrolo del software. Me facilita realizar cambios
+y mejoras, durante el desarrollo del proyecto, permitiendome corregir errores rapidamente, segun las necesidades del sistema. </p>
+
+<big><b> Beneficios </b></big>
+<p> los beneficios de este metodologia son adecuados para el desarrollo del proyecto, pues me pueden ayudar a obtener resultados funcionales mas rapidos
+    y un codigo mas limpio, manejable y modificable, lo que es fundamental para el exito del proyecto. </p>
+
+
+<big><b> Mejora continua </b></big>
+<p> Esta metodologia, promueve pruebas constantes y entregas frecuentes, lo que ayuda a mejorar la calidad del 
+    software que desarrollo, permitiendome tambien una retroalimentacion continua, fundamental para el exito y justo y bueno del poryecto</p>
+
+<div style="
+    background: linear-gradient(135deg, #f3e5f5, #e1f5fe);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.15);
+    margin-top: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x:auto;
+">
+
+    <h1 style="
+        text-align:center;
+        color:white;
+        background: linear-gradient(to right, #8e24aa, #5e35b1);
+        padding: 18px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+        letter-spacing: 2px;
+    ">
+         DIAGRAMA DE GANTT 
+    </h1>
+
+    <br>
+
+    <table style="
+        width:100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 20px;
+        background-color: white;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+        min-width:1800px;
+        text-align:center;
+    ">
+
+        <tr style="
+            background: linear-gradient(to right, #7b1fa2, #512da8);
+            color:white;
+            font-size:16px;
+        ">
+
+            <th style="padding:15px; border:1px solid #ddd;">
+                Actividades
+            </th>
+
+            <th>Mes 1</th>
+            <th>Mes 2</th>
+            <th>Mes 3</th>
+            <th>Mes 4</th>
+            <th>Mes 5</th>
+            <th>Mes 6</th>
+            <th>Mes 7</th>
+            <th>Mes 8</th>
+            <th>Mes 9</th>
+            <th>Mes 10</th>
+            <th>Mes 11</th>
+            <th>Mes 12</th>
+            <th>Mes 13</th>
+            <th>Mes 14</th>
+            <th>Mes 15</th>
+            <th>Mes 16</th>
+            <th>Mes 17</th>
+            <th>Mes 18</th>
+            <th>Mes 19</th>
+            <th>Mes 20</th>
+            <th>Mes 21</th>
+
+        </tr>
+
+        <tr style="background-color:#fafafa;">
+
+            <td style="
+                padding:18px;
+                border:1px solid #ddd;
+                font-weight:bold;
+                color:#6a1b9a;
+                text-align:left;
+            ">
+                 Análisis del Proyecto
+            </td>
+
+            <td style="background: linear-gradient(to right, #ba68c8, #8e24aa); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #ba68c8, #8e24aa); color:white; font-weight:bold;">✔</td>
+
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+
+        </tr>
+
+        <tr style="background-color:white;">
+
+            <td style="
+                padding:18px;
+                border:1px solid #ddd;
+                font-weight:bold;
+                color:#1565c0;
+                text-align:left;
+            ">
+                 Diseño del Sistema
+            </td>
+
+            <td></td>
+            <td></td>
+
+            <td style="background: linear-gradient(to right, #64b5f6, #1e88e5); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #64b5f6, #1e88e5); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #64b5f6, #1e88e5); color:white; font-weight:bold;">✔</td>
+
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+
+        </tr>
+
+        <tr style="background-color:#fafafa;">
+
+            <td style="
+                padding:18px;
+                border:1px solid #ddd;
+                font-weight:bold;
+                color:#2e7d32;
+                text-align:left;
+            ">
+                 Desarrollo del Proyecto
+            </td>
+
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+
+            <td style="background: linear-gradient(to right, #81c784, #43a047); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #81c784, #43a047); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #81c784, #43a047); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #81c784, #43a047); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #81c784, #43a047); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #81c784, #43a047); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #81c784, #43a047); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #81c784, #43a047); color:white; font-weight:bold;">✔</td>
+
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+
+        </tr>
+
+        <tr style="background-color:white;">
+
+            <td style="
+                padding:18px;
+                border:1px solid #ddd;
+                font-weight:bold;
+                color:#ef6c00;
+                text-align:left;
+            ">
+                 Pruebas y Correcciones
+            </td>
+
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+
+            <td style="background: linear-gradient(to right, #ffb74d, #fb8c00); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #ffb74d, #fb8c00); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #ffb74d, #fb8c00); color:white; font-weight:bold;">✔</td>
+
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+
+        </tr>
+
+        <tr style="background-color:#fafafa;">
+
+            <td style="
+                padding:18px;
+                border:1px solid #ddd;
+                font-weight:bold;
+                color:#c62828;
+                text-align:left;
+            ">
+                Implementación Final
+            </td>
+
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+
+            <td style="background: linear-gradient(to right, #ef9a9a, #e53935); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #ef9a9a, #e53935); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #ef9a9a, #e53935); color:white; font-weight:bold;">✔</td>
+            <td style="background: linear-gradient(to right, #ef9a9a, #e53935); color:white; font-weight:bold;">✔</td>
+
+        </tr>
+
+    </table>
+
+</div>
+</body>
+</html>
+
